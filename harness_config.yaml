@@ -1,0 +1,28 @@
+model:
+  provider: anthropic
+  name: claude-sonnet-4-5
+  temperature: 0.2
+
+mcp_servers:
+  - name: internal-crm
+    url: https://mcp.internal/crm
+    auth: oidc
+
+  - name: code-executor
+    url: https://mcp.internal/sandbox
+    auth: mtls
+
+skills:
+  registry: ./skills
+  auto_learn: true
+  min_confidence: 0.4
+
+memory:
+  episodic: postgres://memory@db/episodic
+  semantic: qdrant://memory:6333/agent-1
+  max_working_tokens: 8000
+
+runtime:
+  max_steps: 25
+  step_timeout_s: 20
+  loop_window: 4
